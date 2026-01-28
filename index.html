@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帳戶驗證要求清單</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f5f7fa;
+            padding: 40px 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1a1a2e;
+            font-size: 28px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .card-header {
+            padding: 24px 30px;
+            border-bottom: 1px solid #eee;
+        }
+        .card-header h2 {
+            font-size: 22px;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+        .card-header .subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        .badge-personal {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        .badge-entity {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+        .card-body {
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 28px;
+        }
+        .section:last-child {
+            margin-bottom: 0;
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: #fafbfc;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .checkbox-item:hover {
+            background: #f0f4f8;
+        }
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 14px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #4CAF50;
+        }
+        .checkbox-item label {
+            flex: 1;
+            cursor: pointer;
+            line-height: 1.5;
+        }
+        .checkbox-item .optional {
+            color: #999;
+            font-size: 13px;
+            margin-left: 6px;
+        }
+        .nested {
+            margin-left: 34px;
+            padding-left: 16px;
+            border-left: 3px solid #e0e0e0;
+        }
+        .nested .checkbox-item {
+            background: #fff;
+            border: 1px solid #eee;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 20px;
+            }
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 帳戶驗證要求清單</h1>
+
+        <!-- 個人帳戶 -->
+        <div class="card">
+            <div class="card-header">
+                <h2>個人帳戶驗證 <span class="badge badge-personal">Individual</span></h2>
+                <div class="subtitle">帳戶類型：個人 (Verified Personal)</div>
+            </div>
+            <div class="card-body">
+                
+                <div class="section">
+                    <div class="section-title">基本資料</div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p1">
+                        <label for="p1">法定姓名（名字與姓氏）</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p2">
+                        <label for="p2">電子郵件</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p3">
+                        <label for="p3">電話號碼</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p4">
+                        <label for="p4">管轄區域（如為美國需填寫州別）</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p5">
+                        <label for="p5">地址</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p6">
+                        <label for="p6">出生日期</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p7">
+                        <label for="p7">稅務識別號碼 (Tax ID)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p8">
+                        <label for="p8">配偶法定姓名 <span class="optional">（選填）</span></label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">財務資訊</div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p9">
+                        <label for="p9">資金來源</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p10">
+                        <label for="p10">資金去向</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p11">
+                        <label for="p11">預估月收入</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">文件上傳</div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p12">
+                        <label for="p12">官方身份證明文件（護照）</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p13">
+                        <label for="p13">資金證明（銀行對帳單）</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p14">
+                        <label for="p14">地址證明</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p15">
+                        <label for="p15">營運協議文件（DocuSign 簽署）</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 機構帳戶 -->
+        <div class="card">
+            <div class="card-header">
+                <h2>機構帳戶驗證 <span class="badge badge-entity">Institutional</span></h2>
+                <div class="subtitle">帳戶類型：企業實體 (Verified Entity)</div>
+            </div>
+            <div class="card-body">
+                
+                <div class="section">
+                    <div class="section-title">基本資料</div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e1">
+                        <label for="e1">法定姓名（名字與姓氏）</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e2">
+                        <label for="e2">電子郵件</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e3">
+                        <label for="e3">電話號碼</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e4">
+                        <label for="e4">管轄區域（如為美國需填寫州別）</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e5">
+                        <label for="e5">地址</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e6">
+                        <label for="e6">企業類型</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">財務資訊</div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e7">
+                        <label for="e7">資金來源</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e8">
+                        <label for="e8">資金去向</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e9">
+                        <label for="e9">預估月收入</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">企業文件</div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e10">
+                        <label for="e10">企業文件（公司設立文件、營運協議、公司章程）</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e11">
+                        <label for="e11">企業稅務識別號碼 (Entity's Tax ID)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e12">
+                        <label for="e12">企業資金證明（銀行對帳單）</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e13">
+                        <label for="e13">企業地址證明</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="e14">
+                        <label for="e14">營運協議文件（DocuSign 簽署）</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">受益人資料</div>
+                    <div class="nested">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="b1">
+                            <label for="b1">姓名</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="b2">
+                            <label for="b2">持股比例 (%)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="b3">
+                            <label for="b3">個人稅務識別號碼</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="b4">
+                            <label for="b4">官方身份證明（護照）</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
